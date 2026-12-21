@@ -2,7 +2,7 @@
 
 把仓库地址发给 AI 编程助手，让它按你已有的界面挑选交互，或指定一个效果。12 个原生 HTML / CSS / JavaScript 示例，不用安装组件库。
 
-**[在线体验](https://yinjialea.github.io/VibeMotion/) · [交互索引](catalog.json) · [Agent 接入指南](AGENTS.md)**
+**[在线体验](https://yinjialea.github.io/VibeMotion/) · [交互索引](catalog.json) · [Agent 接入指南](AGENTS.md) · [MIT 许可证](LICENSE)**
 
 ![画廊预览](assets/preview.png)
 
