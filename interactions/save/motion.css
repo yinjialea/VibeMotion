@@ -1,0 +1,29 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .save{position:absolute;left:50%;top:50%;translate:-50% -50%;width:165em;height:58em;border-radius:32em;color:white;background:linear-gradient(#383b41,#16171a);box-shadow:inset 0 1em 2em #ffffff55,0 14em 20em -7em #10182740,0 2em 4em #0001;overflow:hidden}
+.vm .save span{display:flex;align-items:center;gap:.55em;font-size:17em;font-weight:500;white-space:nowrap}
+.vm .save svg{width:1.12em;height:1.12em}
+.vm .save .spin,.vm .save .tick{position:absolute;width:28em;height:28em;opacity:0}
+.vm .save .spin{border:3em solid #ffffff40;border-top-color:white;border-radius:50%}
+.vm .ray{position:absolute;top:50%;left:50%;height:9em;width:3em;border-radius:4em;background:#36b787;opacity:0}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .fail{position:absolute;top:calc(50% + 64em);left:50%;translate:-50% 0;color:#777;font-size:13em;top:70%;padding:.3em .8em;border:1px solid #89898944;border-radius:2em}
+.vm .fail[aria-pressed=true]{color:#dc5133}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

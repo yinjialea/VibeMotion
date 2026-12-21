@@ -1,0 +1,33 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm .photo{position:absolute;width:132em;height:154em;background:white;border:7em solid white;border-bottom-width:24em;box-shadow:0 5em 12em #12213826,0 1em 3em #0002;transition:transform .38s}
+.vm .photo img{width:100%;height:100%;object-fit:cover}
+.vm .photo:before,.vm .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(#8bb8df,#fce6cf 60%,#567b92)}
+.vm .photo:after{background:linear-gradient(120deg,#627d8e 44%,#e1eef6 44% 49%,#3d6174 49%);clip-path:polygon(0 60%,20% 44%,36% 56%,64% 24%,100% 70%,100% 100%,0 100%)}
+.vm .photo:has(img):before,.vm .photo:has(img):after{display:none}
+.vm .pic0:before{background:linear-gradient(#f79957,#f9deb2)}
+.vm .pic1:before{background:linear-gradient(#58bdc1,#efecaf)}
+.vm .pic2:before{background:radial-gradient(circle at 29% 32%,#fff8de 0 10%,transparent 10.5%),linear-gradient(#87adcf,#ffe1b8 58%,#6799a1 60%,#486576)}
+.vm .pic2:after{clip-path:polygon(0 66%,23% 50%,40% 57%,75% 36%,100% 48%,100% 65%,0 69%)}
+.vm .choose{position:absolute;bottom:1.2em;left:50%;translate:-50%;font-size:14em;cursor:pointer;color:#72767d;z-index:6}
+.vm .choose input{position:absolute;inset:0;opacity:0;width:100%}
+.vm .choose:focus-within{outline:2px solid orange}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

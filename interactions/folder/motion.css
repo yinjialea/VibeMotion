@@ -1,0 +1,34 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .folder{position:absolute;inset:0;width:100%;height:100%}
+.vm .base{position:absolute;top:119em;left:117em;width:166em;height:106em;border-radius:11em 13em 17em 17em;background:linear-gradient(145deg,#8fcaff,#377deb);box-shadow:0 17em 17em -10em #1455a644}
+.vm .base:before{content:'';position:absolute;top:-10em;left:0;background:#8fcaff;width:72em;height:26em;border-radius:10em 12em 0 0;transform:skewX(24deg);transform-origin:bottom}
+.vm .sheet{position:absolute;left:155em;top:48em;width:90em;height:115em;transform:rotate(-11deg);background:linear-gradient(135deg,#fff,#f8fafc);box-shadow:0 5em 12em #18335f26,inset 0 0 0 1px #1a30520d;border-radius:8em;clip-path:polygon(-20% -20%,77% -20%,77% 0,100% 18%,120% 18%,120% 120%,-20% 120%)}
+.vm .sheet:before{content:'PDF';font:bold 13em/1 Arial;position:absolute;top:1.5em;left:1em;color:#8394ae}
+.vm .sheet:after{content:'';position:absolute;top:0;right:0;width:21em;height:21em;border-radius:0 0 0 6em;background:#dce5f0;box-shadow:0 2em 4em #1232}
+.vm .sheet i{position:absolute;top:44em;left:13em;width:57em;height:4em;border-radius:4em;background:#dfe5ee;box-shadow:0 11em #e5eaf1,0 22em #e5eaf1}
+.vm .lid{position:absolute;top:136em;left:115em;width:170em;height:90em;transform-origin:bottom;transform:perspective(350em) rotateX(-17deg);background:linear-gradient(145deg,#d6eeffdb,#83baffeb);backdrop-filter:blur(3em);box-shadow:inset 0 2em 2em #ffffffb5,inset 0 -2em 4em #3469ac2e;border-radius:12em 12em 17em 17em}
+.vm .lid svg{width:27em;height:27em;position:absolute;top:34em;left:72em}
+.vm .caption{position:absolute;top:17.5em;font-size:14em;color:#757f91}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .sheet{cursor:grab;transition:scale .2s}
+.vm .sheet:hover{scale:1.06}
+.vm .ready .lid{transform:perspective(350em) rotateX(-38deg)}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

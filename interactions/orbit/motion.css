@@ -1,0 +1,23 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm:has(.hole){background:radial-gradient(ellipse at center,#271940,#090a17 66%);border-radius:inherit;overflow:hidden}
+.vm canvas{width:100%;height:100%}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

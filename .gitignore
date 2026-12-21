@@ -1,0 +1,7 @@
+/*.png
+/录屏接入手册.md
+/node_modules/
+/.local*
+/dist/
+.env*
+.DS_Store

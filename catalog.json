@@ -1,0 +1,159 @@
+[
+  {
+    "id": "plane",
+    "name": "纸飞机发送",
+    "keywords": [
+      "消息",
+      "评论",
+      "send"
+    ],
+    "requires": "输入框与发送键",
+    "avoidWhen": "空消息或请求失败时不清空内容",
+    "adapt": "发送成功再起飞，失败保留草稿；输入法组字时忽略回车。",
+    "source": "interactions/plane/demo.html"
+  },
+  {
+    "id": "save",
+    "name": "变形确认",
+    "keywords": [
+      "保存",
+      "提交",
+      "save"
+    ],
+    "requires": "有返回状态的按钮",
+    "avoidWhen": "无明确完成状态",
+    "adapt": "绑定 pending、success、error；失败可重试，防止重复提交。",
+    "source": "interactions/save/demo.html"
+  },
+  {
+    "id": "folder",
+    "name": "文件收纳",
+    "keywords": [
+      "移动文件",
+      "归类",
+      "move"
+    ],
+    "requires": "文档和目标文件夹",
+    "avoidWhen": "目标不可写或不可见",
+    "adapt": "拖入时高亮可用目标，移动失败回到原位，提供点击替代。",
+    "source": "interactions/folder/demo.html"
+  },
+  {
+    "id": "orbit",
+    "name": "黑洞删除",
+    "keywords": [
+      "删除",
+      "移除",
+      "delete"
+    ],
+    "requires": "可撤销的素材卡片",
+    "avoidWhen": "不可恢复的数据或批量操作",
+    "adapt": "获取当前项快照，原删除成功才播放收缩；保留撤销、确认和焦点。",
+    "source": "interactions/orbit/demo.html"
+  },
+  {
+    "id": "album",
+    "name": "拍立得相册",
+    "keywords": [
+      "图片",
+      "照片",
+      "gallery"
+    ],
+    "requires": "缩略图与相册区域",
+    "avoidWhen": "精确排版或大量图片",
+    "adapt": "使用实际图片，用稳定 ID 管理堆叠顺序，释放临时 URL。",
+    "source": "interactions/album/demo.html"
+  },
+  {
+    "id": "wave",
+    "name": "液体滑块",
+    "keywords": [
+      "音量",
+      "亮度",
+      "range"
+    ],
+    "requires": "可连续调整的数值控件",
+    "avoidWhen": "只读进度条或精密输入",
+    "adapt": "液面跟随真实值，回弹只影响视觉，沿用步长、上下限和键盘控制。",
+    "source": "interactions/wave/demo.html"
+  },
+  {
+    "id": "star",
+    "name": "收藏入袋",
+    "keywords": [
+      "收藏",
+      "喜欢",
+      "favorite",
+      "bookmark"
+    ],
+    "requires": "收藏按钮和可见收藏夹",
+    "avoidWhen": "无目标或批量切换",
+    "adapt": "按实际元素位置计算抛物线；使用现有收藏逻辑，避免重复计数，取消收藏要可用。",
+    "source": "interactions/star/demo.html"
+  },
+  {
+    "id": "cord",
+    "name": "拉绳切夜",
+    "keywords": [
+      "主题",
+      "夜间",
+      "dark mode"
+    ],
+    "requires": "现有明暗切换控件",
+    "avoidWhen": "无全局主题切换能力",
+    "adapt": "拉绳或点击只触发一次切换，复用原主题状态与存储，不另加全局主题。",
+    "source": "interactions/cord/demo.html"
+  },
+  {
+    "id": "shred",
+    "name": "碎纸机",
+    "keywords": [
+      "删除文档",
+      "废弃草稿",
+      "discard"
+    ],
+    "requires": "可丢弃的文档",
+    "avoidWhen": "需保留审计或不可撤销的操作",
+    "adapt": "只分割视觉副本，保留确认和撤销；失败时还原。",
+    "source": "interactions/shred/demo.html"
+  },
+  {
+    "id": "scan",
+    "name": "扫描归档",
+    "keywords": [
+      "上传",
+      "归档",
+      "upload"
+    ],
+    "requires": "文件和上传结果状态",
+    "avoidWhen": "无真实进度却需显示百分比",
+    "adapt": "扫描表示处理中，成功后折叠归档；失败、取消时恢复，不假装做安全扫描。",
+    "source": "interactions/scan/demo.html"
+  },
+  {
+    "id": "swipe",
+    "name": "丝滑删除",
+    "keywords": [
+      "滑动移除",
+      "列表",
+      "swipe"
+    ],
+    "requires": "可撤销的列表项",
+    "avoidWhen": "与横向滚动冲突",
+    "adapt": "按方向锁定手势，保留纵向滚动、键盘删除和撤销原位恢复。",
+    "source": "interactions/swipe/demo.html"
+  },
+  {
+    "id": "tasks",
+    "name": "任务联动",
+    "keywords": [
+      "待办",
+      "完成率",
+      "checklist"
+    ],
+    "requires": "任务列表与统计",
+    "avoidWhen": "总数未知",
+    "adapt": "用实际任务计算数量和圆环，处理空列表、取消勾选和回滚。",
+    "source": "interactions/tasks/demo.html"
+  }
+]

@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>扫描归档</title><style>
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm .bill,.vm .reader{position:absolute;top:32em;width:108em;height:122em;background:repeating-linear-gradient(#a4afbe 0 4em,transparent 4em 13em) center 42em / 72em 58em no-repeat,white;border-radius:6em;box-shadow:0 5em 12em #12223820}
+.vm .reader b{position:absolute;left:0;right:0;top:50%;bottom:0;background:repeating-linear-gradient(#a4afbe 0 4em,transparent 4em 13em) center 6em / 72em 36em no-repeat,white;transform-origin:top;border-radius:0 0 6em 6em;backface-visibility:visible}
+.vm .bill:before,.vm .reader:before{content:'PDF';font:bold 15em Arial;color:#ee5e36;position:absolute;top:1em;left:1.2em}
+.vm .reader{top:48em;overflow:visible}
+.vm .reader i{position:absolute;left:-16em;right:-16em;height:3em;top:6em;background:#03ca96;box-shadow:0 0 13em 3em #2dffcf88;opacity:0}
+.vm .reader:before{content:'DOC';color:#2674dc}
+.vm .dock{position:absolute;top:196em;width:170em;height:35em;border-radius:10em;background:linear-gradient(#90d9c9,#40ab94);box-shadow:0 6em 12em #0a825733}
+.vm .dock:after{content:'';position:absolute;z-index:-1;left:0;bottom:12em;width:100%;height:44em;background:#26977c;clip-path:polygon(0 0,32% 0,40% 23%,100% 23%,100% 100%,0 100%);border-radius:9em}
+.vm .dock{isolation:isolate}
+.vm .dock:before{content:'';position:absolute;inset:5em 12em auto;height:4em;border-radius:4em;background:#267864}
+.vm .result{position:absolute;top:80%;font-size:14em;color:#45877d}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
+</style><div class="vm"><div class="unit"><button class="scan" aria-label="扫描示例"><span class="reader"><b></b><i></i></span><span class="dock"></span><span class="result">扫描归档</span></button></div></div><script>
+function mount(root,build,plain=false){
+ const $=s=>root.querySelector(s), unit=$('.unit'), button=$('button')
+ const lite=plain||matchMedia('(prefers-reduced-motion: reduce)').matches
+ unit.classList.toggle('plain',plain)
+ const timers=new Set(),animations=new Set(),cleanup=[]
+ function later(ms,fn){
+   const t=setTimeout(()=>{timers.delete(t);fn()},ms)
+   timers.add(t);return t
+ }
+ function anim(el,frames,duration,delay=0,easing='cubic-bezier(.2,.75,.25,1)'){
+   if(lite)return
+   const a=el.animate(frames,{duration,delay,easing,fill:'both'})
+   animations.add(a)
+   a.onfinish=()=>{a.cancel();animations.delete(a)}
+ }
+ function lock(ms,fn){
+   if(button.hasAttribute('aria-busy'))return
+   button.setAttribute('aria-busy','true')
+   later(ms,()=>button.removeAttribute('aria-busy'))
+   fn()
+ }
+ function drag(el,axis,move,end){
+   let start=null,delta
+   el.style.touchAction=axis==='y'?'pan-x':'pan-y'
+   el.onpointerdown=e=>{
+     if(e.button!==0||start||button.hasAttribute('aria-busy'))return
+     start=e;delta=0;el.setPointerCapture(e.pointerId)
+   }
+   el.onpointermove=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     delta=(axis==='y'?e.clientY-start.clientY:e.clientX-start.clientX)*400/unit.offsetWidth
+     move(delta)
+   }
+   el.onlostpointercapture=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null;end(0,true)
+   }
+   el.onpointerup=el.onpointercancel=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null
+     if(Math.abs(delta)>5){el.onclickCapture=true;later(300,()=>el.onclickCapture=false)}
+     end(delta,e.type==='pointercancel')
+   }
+   el.addEventListener('click',e=>{if(el.onclickCapture&&e.detail){e.stopImmediatePropagation();e.preventDefault();el.onclickCapture=false}},true)
+ }
+ const play=build({root,$,unit,button,lite,plain,anim,lock,later,drag,cleanup})
+ return {play,dispose(){timers.forEach(clearTimeout);animations.forEach(a=>a.cancel());cleanup.forEach(fn=>fn())}}
+}
+
+function scan({$,button,anim,lock,later,lite}){
+ function play(){lock(2490,()=>{
+   const status=$('.result')
+   status.textContent='扫描中…'
+   anim($('.reader i'),[{translate:'0 0',opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.88},{translate:'0 111em',opacity:0}],820,0,'linear')
+   anim($('.reader b'),[{transform:'none'},{transform:'perspective(250em) rotateX(178deg)',background:'#d3e4f0'}],540,810,'ease-in-out')
+   anim($('.reader'),[{transform:'none'},{transform:'perspective(280em) rotateX(-64deg) scaleX(.84)',offset:.3},{transform:'translateY(102em) scale(.45,.18)',opacity:1,offset:.56},{opacity:0,offset:.59},{opacity:0,offset:.88,transform:'translateY(-12em)'},{opacity:1,transform:'none'}],1620,810,'ease-in-out')
+   later(1650,()=>{status.textContent='✓ 已归档';anim($('.dock'),[{scale:1},{scale:1.13},{scale:1}],330)})
+   later(2450,()=>status.textContent='扫描归档')
+ })}
+ button.onclick=play;return play
+}
+
+mount(document.querySelector(".vm"),scan)
+</script></html>

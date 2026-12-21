@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文件收纳</title><style>
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .folder{position:absolute;inset:0;width:100%;height:100%}
+.vm .base{position:absolute;top:119em;left:117em;width:166em;height:106em;border-radius:11em 13em 17em 17em;background:linear-gradient(145deg,#8fcaff,#377deb);box-shadow:0 17em 17em -10em #1455a644}
+.vm .base:before{content:'';position:absolute;top:-10em;left:0;background:#8fcaff;width:72em;height:26em;border-radius:10em 12em 0 0;transform:skewX(24deg);transform-origin:bottom}
+.vm .sheet{position:absolute;left:155em;top:48em;width:90em;height:115em;transform:rotate(-11deg);background:linear-gradient(135deg,#fff,#f8fafc);box-shadow:0 5em 12em #18335f26,inset 0 0 0 1px #1a30520d;border-radius:8em;clip-path:polygon(-20% -20%,77% -20%,77% 0,100% 18%,120% 18%,120% 120%,-20% 120%)}
+.vm .sheet:before{content:'PDF';font:bold 13em/1 Arial;position:absolute;top:1.5em;left:1em;color:#8394ae}
+.vm .sheet:after{content:'';position:absolute;top:0;right:0;width:21em;height:21em;border-radius:0 0 0 6em;background:#dce5f0;box-shadow:0 2em 4em #1232}
+.vm .sheet i{position:absolute;top:44em;left:13em;width:57em;height:4em;border-radius:4em;background:#dfe5ee;box-shadow:0 11em #e5eaf1,0 22em #e5eaf1}
+.vm .lid{position:absolute;top:136em;left:115em;width:170em;height:90em;transform-origin:bottom;transform:perspective(350em) rotateX(-17deg);background:linear-gradient(145deg,#d6eeffdb,#83baffeb);backdrop-filter:blur(3em);box-shadow:inset 0 2em 2em #ffffffb5,inset 0 -2em 4em #3469ac2e;border-radius:12em 12em 17em 17em}
+.vm .lid svg{width:27em;height:27em;position:absolute;top:34em;left:72em}
+.vm .caption{position:absolute;top:17.5em;font-size:14em;color:#757f91}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .sheet{cursor:grab;transition:scale .2s}
+.vm .sheet:hover{scale:1.06}
+.vm .ready .lid{transform:perspective(350em) rotateX(-38deg)}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
+</style><div class="vm"><div class="unit"><button class="folder" aria-label="收纳示例文件"><span class="base"></span><span class="sheet"><i></i></span><span class="lid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span><span class="caption">点击收纳</span></button></div></div><script>
+function mount(root,build,plain=false){
+ const $=s=>root.querySelector(s), unit=$('.unit'), button=$('button')
+ const lite=plain||matchMedia('(prefers-reduced-motion: reduce)').matches
+ unit.classList.toggle('plain',plain)
+ const timers=new Set(),animations=new Set(),cleanup=[]
+ function later(ms,fn){
+   const t=setTimeout(()=>{timers.delete(t);fn()},ms)
+   timers.add(t);return t
+ }
+ function anim(el,frames,duration,delay=0,easing='cubic-bezier(.2,.75,.25,1)'){
+   if(lite)return
+   const a=el.animate(frames,{duration,delay,easing,fill:'both'})
+   animations.add(a)
+   a.onfinish=()=>{a.cancel();animations.delete(a)}
+ }
+ function lock(ms,fn){
+   if(button.hasAttribute('aria-busy'))return
+   button.setAttribute('aria-busy','true')
+   later(ms,()=>button.removeAttribute('aria-busy'))
+   fn()
+ }
+ function drag(el,axis,move,end){
+   let start=null,delta
+   el.style.touchAction=axis==='y'?'pan-x':'pan-y'
+   el.onpointerdown=e=>{
+     if(e.button!==0||start||button.hasAttribute('aria-busy'))return
+     start=e;delta=0;el.setPointerCapture(e.pointerId)
+   }
+   el.onpointermove=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     delta=(axis==='y'?e.clientY-start.clientY:e.clientX-start.clientX)*400/unit.offsetWidth
+     move(delta)
+   }
+   el.onlostpointercapture=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null;end(0,true)
+   }
+   el.onpointerup=el.onpointercancel=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null
+     if(Math.abs(delta)>5){el.onclickCapture=true;later(300,()=>el.onclickCapture=false)}
+     end(delta,e.type==='pointercancel')
+   }
+   el.addEventListener('click',e=>{if(el.onclickCapture&&e.detail){e.stopImmediatePropagation();e.preventDefault();el.onclickCapture=false}},true)
+ }
+ const play=build({root,$,unit,button,lite,plain,anim,lock,later,drag,cleanup})
+ return {play,dispose(){timers.forEach(clearTimeout);animations.forEach(a=>a.cancel());cleanup.forEach(fn=>fn())}}
+}
+
+function folder({$,unit,button,anim,later,lock,drag,lite}){
+ const sheet=$('.sheet'),lid=$('.lid'),cap=$('.caption')
+ function play(){
+   lock(2100,()=>{
+     const start=sheet.style.transform||'rotate(-11deg)'
+     sheet.style.transform='';unit.classList.remove('ready')
+     anim(sheet,[{transform:start,easing:'ease-in'},{transform:'translateY(94em) rotate(0deg) scale(.56)',opacity:1,offset:.34},{opacity:0,transform:'translateY(94em) scale(.56)',offset:.45},{opacity:0,transform:'translateY(30em) scale(.7)',offset:.79},{opacity:1,transform:'rotate(-11deg)'}],1980,0,'linear')
+     anim(lid,[-17,-46,0,-12,0,0,-17].map((a,i)=>({transform:'perspective(350em) rotateX('+a+'deg)',offset:[0,.2,.36,.44,.53,.75,1][i]})),1980,0,'linear')
+     later(lite?0:700,()=>{cap.textContent='已收纳';$('.lid path').setAttribute('d','M4 12l5 5 11-11')})
+     later(1590,()=>{cap.textContent='点击收纳';$('.lid path').setAttribute('d','M12 4v15m-6-6 6 6 6-6')})
+   })
+ }
+ drag(sheet,'y',dy=>{
+   sheet.style.transform='translateY('+Math.max(-30,Math.min(75,dy))+'em) rotate(-4deg)'
+   unit.classList.toggle('ready',dy>22)
+ },(dy,cancel)=>{if(!cancel&&dy>22)play();else{sheet.style.transform='';unit.classList.remove('ready')}})
+ button.onclick=play;return play
+}
+
+mount(document.querySelector(".vm"),folder)
+</script></html>

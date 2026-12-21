@@ -1,0 +1,31 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm .lamp i{position:absolute;top:0;left:198em;height:85em;width:4em;background:#414148}
+.vm .lamp b{position:absolute;top:76em;width:136em;height:72em;background:linear-gradient(100deg,#f37516,#ffb649 40%,#f27819);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);z-index:2}
+.vm .lamp span{position:absolute;top:145em;left:244em;align-self:start;width:2em;height:88em;background:#929292}
+.vm .lamp span:after{content:'';position:absolute;bottom:-10em;left:-9em;width:20em;height:20em;border-radius:100%;background:#ff8034;box-shadow:0 3em 6em #3333}
+.vm .lamp:before{content:'';position:absolute;top:110em;width:60em;height:60em;border-radius:100%;background:#ddd}
+.vm-dark .vm .lamp:before{background:#fff8c8;box-shadow:0 0 34em #ffe397,0 44em 80em 43em #ffbf4888}
+body.vm-dark:not(.show){background:#181a1f;color:#fafafa}
+.vm-dark .vm:has(.lamp){background:#22242c}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm:has(.lamp){background:linear-gradient(#f4f1ea,#ffeccf)}
+.vm .lamp i{height:100vh;top:auto;bottom:calc(100% - 80em)}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

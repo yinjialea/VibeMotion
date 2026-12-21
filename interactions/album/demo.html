@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拍立得相册</title><style>
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm .photo{position:absolute;width:132em;height:154em;background:white;border:7em solid white;border-bottom-width:24em;box-shadow:0 5em 12em #12213826,0 1em 3em #0002;transition:transform .38s}
+.vm .photo img{width:100%;height:100%;object-fit:cover}
+.vm .photo:before,.vm .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(#8bb8df,#fce6cf 60%,#567b92)}
+.vm .photo:after{background:linear-gradient(120deg,#627d8e 44%,#e1eef6 44% 49%,#3d6174 49%);clip-path:polygon(0 60%,20% 44%,36% 56%,64% 24%,100% 70%,100% 100%,0 100%)}
+.vm .photo:has(img):before,.vm .photo:has(img):after{display:none}
+.vm .pic0:before{background:linear-gradient(#f79957,#f9deb2)}
+.vm .pic1:before{background:linear-gradient(#58bdc1,#efecaf)}
+.vm .pic2:before{background:radial-gradient(circle at 29% 32%,#fff8de 0 10%,transparent 10.5%),linear-gradient(#87adcf,#ffe1b8 58%,#6799a1 60%,#486576)}
+.vm .pic2:after{clip-path:polygon(0 66%,23% 50%,40% 57%,75% 36%,100% 48%,100% 65%,0 69%)}
+.vm .choose{position:absolute;bottom:1.2em;left:50%;translate:-50%;font-size:14em;cursor:pointer;color:#72767d;z-index:6}
+.vm .choose input{position:absolute;inset:0;opacity:0;width:100%}
+.vm .choose:focus-within{outline:2px solid orange}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
+</style><div class="vm"><div class="unit"><button class="album" aria-label="收进相册"></button><label class="choose">选择照片<input type="file" accept="image/png,image/jpeg,image/webp"></label></div></div><script>
+function mount(root,build,plain=false){
+ const $=s=>root.querySelector(s), unit=$('.unit'), button=$('button')
+ const lite=plain||matchMedia('(prefers-reduced-motion: reduce)').matches
+ unit.classList.toggle('plain',plain)
+ const timers=new Set(),animations=new Set(),cleanup=[]
+ function later(ms,fn){
+   const t=setTimeout(()=>{timers.delete(t);fn()},ms)
+   timers.add(t);return t
+ }
+ function anim(el,frames,duration,delay=0,easing='cubic-bezier(.2,.75,.25,1)'){
+   if(lite)return
+   const a=el.animate(frames,{duration,delay,easing,fill:'both'})
+   animations.add(a)
+   a.onfinish=()=>{a.cancel();animations.delete(a)}
+ }
+ function lock(ms,fn){
+   if(button.hasAttribute('aria-busy'))return
+   button.setAttribute('aria-busy','true')
+   later(ms,()=>button.removeAttribute('aria-busy'))
+   fn()
+ }
+ function drag(el,axis,move,end){
+   let start=null,delta
+   el.style.touchAction=axis==='y'?'pan-x':'pan-y'
+   el.onpointerdown=e=>{
+     if(e.button!==0||start||button.hasAttribute('aria-busy'))return
+     start=e;delta=0;el.setPointerCapture(e.pointerId)
+   }
+   el.onpointermove=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     delta=(axis==='y'?e.clientY-start.clientY:e.clientX-start.clientX)*400/unit.offsetWidth
+     move(delta)
+   }
+   el.onlostpointercapture=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null;end(0,true)
+   }
+   el.onpointerup=el.onpointercancel=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null
+     if(Math.abs(delta)>5){el.onclickCapture=true;later(300,()=>el.onclickCapture=false)}
+     end(delta,e.type==='pointercancel')
+   }
+   el.addEventListener('click',e=>{if(el.onclickCapture&&e.detail){e.stopImmediatePropagation();e.preventDefault();el.onclickCapture=false}},true)
+ }
+ const play=build({root,$,unit,button,lite,plain,anim,lock,later,drag,cleanup})
+ return {play,dispose(){timers.forEach(clearTimeout);animations.forEach(a=>a.cancel());cleanup.forEach(fn=>fn())}}
+}
+
+function album({$,button,unit,lite,anim,drag,cleanup}){
+ let urls=[],cards=[]
+ function card(src){
+   const el=document.createElement('span');el.className='photo'
+   if(src){const img=new Image();img.draggable=false;img.src=src;el.append(img)}
+   button.append(el);cards.push(el)
+ }
+ for(let i=0;i<3;i++){card();cards[i].classList.add('pic'+i)}
+ function place(){
+   cards.forEach((el,i)=>{el.style.zIndex=i;el.style.transform=['translate(-34em,28em) rotate(-15deg)','translate(33em,24em) rotate(13deg)','translate(0,-13em) rotate(-5deg)'][i]})
+ }
+ place()
+ function play(){
+   const el=cards.pop();cards.unshift(el)
+   const before=el.style.transform
+   place()
+   anim(el,[{transform:before,zIndex:4},{transform:'translate(107em,28em) rotate(21deg) scale(.89)',offset:.46,zIndex:4},{transform:'translate(101em,30em) rotate(18deg) scale(.9)',offset:.52,zIndex:0},{transform:el.style.transform,zIndex:0}],680,0,'ease-in-out')
+ }
+ drag(button,'y',dy=>{cards[2].style.transform='translateY('+Math.max(-36,Math.min(75,dy))+'em) rotate(3deg)'},(d,c)=>!c&&d>12?play():place())
+ function accept(file){
+   if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type))return
+   const url=URL.createObjectURL(file);urls.push(url)
+   const removed=cards.shift(),old=removed.querySelector('img')?.src
+   if(old){URL.revokeObjectURL(old);urls=urls.filter(u=>u!==old)}
+   removed.remove();card(url);place()
+   anim(cards[2],[{translate:'0 -60%',opacity:0},{translate:'0 0',opacity:1}],450)
+ }
+ unit.ondragover=e=>e.preventDefault()
+ unit.ondrop=e=>{e.preventDefault();accept(e.dataTransfer.files[0])}
+ $('input').onchange=e=>{accept(e.target.files[0]);e.target.value=''}
+ cleanup.push(()=>urls.forEach(u=>URL.revokeObjectURL(u)))
+ button.onclick=play;return play
+}
+
+mount(document.querySelector(".vm"),album)
+</script></html>

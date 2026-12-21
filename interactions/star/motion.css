@@ -1,0 +1,30 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm .starBox,.vm .pouch{position:absolute;left:71em;top:111em;width:92em;height:88em;border-radius:25em;background:white;box-shadow:0 9em 20em #39261918;display:grid;place-items:center;color:transparent}
+.vm .starBox{color:transparent}
+.vm .starBox:before{content:'☆';position:absolute;color:#e5e2da;font-size:61em;line-height:1}
+.vm .star i{position:absolute;left:84em;top:121em;width:66em;height:66em;display:grid;place-items:center;font-style:normal;line-height:1}
+.vm .star i:before{content:'★';color:#ffb60a;font-size:62em;text-shadow:0 .04em #ee8100,0 .1em .2em #faae3060}
+.vm .star[aria-pressed=true] i{opacity:0}
+.vm .pouch{left:224em;top:124em;width:111em;height:81em;background:linear-gradient(145deg,#ce9668,#975027);border-radius:8em 8em 26em 26em;border-top:6em solid #743b20;box-shadow:inset 0 2em 0 #ebcca7,0 12em 16em #69381830}
+.vm .pouch:after{content:'';position:absolute;inset:6em;border:1px dashed #ffe4bb;border-radius:3em 3em 20em 20em}
+.vm .pouch b{color:white;font-size:19em}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
