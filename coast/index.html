@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海岸手账</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6eddd;color:#302820;font:16px "Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#b198765e .85px,transparent 1px) 0 0/18px 18px,linear-gradient(120deg,#fff5df9c,transparent 50%,#ecdbbf80)}
+button{cursor:pointer;font:inherit;color:inherit;border:none;background:none;padding:0}
+button:hover{color:#e34b2b}button:disabled{opacity:.32;cursor:default}
+header,footer,nav,.pill{display:flex;align-items:center;gap:10px}
+header,footer{position:fixed;left:2.5vw;right:2.5vw;justify-content:space-between;z-index:200;pointer-events:none}
+header>* ,footer>*{pointer-events:auto}
+header{top:3vh}footer{bottom:3vh;justify-content:center}
+b{font-size:clamp(18px,2vw,32px);letter-spacing:.04em}b i{color:#ed4829;margin-right:12px;font-style:normal}
+.pill,nav{background:#fffdf8ed;box-shadow:0 3px 9px #67411c19,0 1px 2px #44260033;border:1px solid #fff;border-radius:24px;padding:6px 12px}
+.pill button,nav button{padding:5px 9px;border-radius:14px;font-size:15px}
+nav{gap:3px;padding:6px}nav button{padding:9px 18px}
+.active,#add{background:#302b26;color:white}#add{border-radius:30px;padding:12px 19px}
+main{position:absolute;top:50%;left:50%;width:min(98vw,162vh);aspect-ratio:1.86;transform:translate(-50%,-50%);container-type:inline-size}
+.item,#folder{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--a));touch-action:none}
+.item{cursor:grab;box-shadow:1px 2px 4px #29170340,7px 15px 19px #54381538;background:#fffdf6;padding:.68cqw .68cqw 1.8cqw;width:25%;border-radius:2px}
+.item canvas{width:100%;display:block}
+.item.paper{width:31%;padding:0;box-shadow:none;background:none;filter:drop-shadow(5px 11px 7px #53391a42)}
+.paper canvas{clip-path:polygon(0 1%,23% 0,52% 1%,74% 0,99% 1%,100% 33%,99% 68%,100% 99%,58% 100%,38% 99%,1% 100%,0 49%)}
+.item.note{width:16%;padding:0}
+.note:before{content:"";position:absolute;left:30%;top:-6%;width:40%;height:14%;transform:rotate(-5deg);pointer-events:none}
+.note:before{background:#ddac778c}
+.item.drag{cursor:grabbing;filter:drop-shadow(7px 20px 15px #37240a44)}
+#folder{width:19%;aspect-ratio:1.65;background:#689bc0;border-radius:1cqw;box-shadow:4px 12px 14px #52351942;--x:81%;--y:78%;--a:6deg;perspective:600px}
+#folder:before{content:"";position:absolute;top:-9%;left:0;width:42%;height:30%;background:#689bc0;border-radius:1cqw}
+#folder span,#folder em{position:absolute;inset:9% 0 0;border-radius:.85cqw;background:linear-gradient(135deg,#b6d8ef,#77accc);box-shadow:inset 0 2px #fff8,0 -2px 7px #32527138;transform-origin:bottom;display:grid;place-items:center;font-size:1.28cqw;font-weight:bold;color:#234761}
+#folder em{inset:2% 7% 6%;background:#fffaf0;transform:rotate(-5deg)}
+#folder.hot span{transform:rotateX(-42deg)}
+#tools{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,100%) rotate(calc(-1 * var(--a)));white-space:nowrap;cursor:auto;gap:3px;padding:4px 6px}
+#tools button{font-size:14px;padding:6px 10px}
+#tools button:last-child{color:#df4121}
+[hidden]{display:none!important}
+#toast{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);padding:13px 22px;background:#272421;color:white;border-radius:30px;z-index:300;box-shadow:0 6px 15px #0002}
+#toast button{color:#ff9764;margin-left:22px;font-weight:bold}
+dialog{border:0;background:#131417;color:white;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;overflow:hidden}
+dialog[open]{display:flex;align-items:center;justify-content:center;gap:3vw}
+dialog canvas{max-width:74vw;max-height:72vh;box-shadow:0 12px 60px black}dialog button{font-size:32px;color:white;padding:10px}
+#close{position:absolute;top:3vh;right:3vw}#caption{position:absolute;bottom:4vh}
+#helper{position:fixed;left:2.5vw;bottom:4vh;font-size:13px;color:#796d60}
+@media(max-width:850px){#helper{display:none}header{top:1vh}.pill button,nav button,#add{font-size:12px;padding:6px}footer{bottom:1vh}#tools{bottom:10px;transform:translateX(-50%)}}
+@media(max-aspect-ratio:1/1){main{aspect-ratio:.84}.item{width:36%}.item.paper{width:49%}.item.note{width:29%}#folder{width:29%}#folder span{font-size:3cqw}#tools{bottom:-34px}#tools button{font-size:12px;padding:5px}header{flex-wrap:wrap}header .pill{gap:0}}
+.item #tools.inside{bottom:12px;transform:translateX(-50%) rotate(calc(-1 * var(--a)))}
+#i3{width:29%}
+@media(max-aspect-ratio:1/1){#i3{width:47%}}
+#tools button{font-size:16px}
+#toast{bottom:11vh}
+</style>
+<link rel="stylesheet" href="studio.css">
+<header><b><a href="../index.html" style="text-decoration:none;color:#b53b18" aria-label="返回交互库">‹ </a>海岸手账</b><div class="pill"><button id="sort">一键整理</button><button id="seal">盖邮戳</button><button id="sound" aria-pressed="false">音效关</button><button id="reset">重置</button></div><button id="add">＋ 照片</button></header>
+<input hidden type="file" id="file" accept="image/*">
+<main><button id="folder"><em></em><span>相册</span></button></main>
+<div class="pill" id="tools" hidden><button id="view">放大</button><button id="tape">贴胶带</button><button id="move">收纳</button><button id="del">删除</button></div>
+<footer><nav><button class="active" id="all">工作台</button><button id="album">相册</button><button id="bin">回收站</button></nav></footer>
+<div id="helper">点照片贴胶带 · 双击预览</div>
+<div id="toast" hidden><span></span><button id="undo">↶ 撤销</button></div>
+<dialog><button id="close">×</button><button id="prev">‹</button><canvas></canvas><button id="next">›</button><div id="caption"></div></dialog>
+<script src="motion.js"></script><script src="desk.js"></script><script src="studio.js"></script></html>

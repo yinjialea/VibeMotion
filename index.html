@@ -115,6 +115,12 @@ body,.tile,.stage{transition:background-color .4s,color .4s}
 @media(max-width:680px){header .actions{gap:4px}header .btn{padding:0 10px}.assist{width:100%;justify-content:space-between}.assist button{font-size:13px}.repo{font-size:13px}header .identity{font-size:18px}}
 @media(max-width:360px){header .identity svg{display:none}}
 </style>
+<style>
+.feature{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-radius:15px;background:linear-gradient(110deg,#faf0dc,#e2eef4);color:#33291c;gap:8px;flex-wrap:wrap}
+.feature a{color:inherit;text-decoration:none;font-size:20px;font-weight:700}.feature span,.feature .tool{font-size:14px;color:#384e5c}
+.filters{flex-wrap:wrap;row-gap:2px}
+@media(max-width:680px){.feature{padding:10px 12px}.feature a{font-size:16px}.feature span,.feature .tool{font-size:12px}.filters{gap:12px}}
+</style>
 <style id="sceneCss">
 .vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
 .vm *{box-sizing:border-box}
@@ -258,6 +264,35 @@ body.vm-dark:not(.show){background:#181a1f;color:#fafafa}
 .vm:has(.lamp){background:linear-gradient(#f4f1ea,#ffeccf)}
 .vm .lamp i{height:100vh;top:auto;bottom:calc(100% - 80em)}
 /* scene: all */
+/* scene: tape crumple develop stow tidy postmark */
+.vm:has(.shore){background:radial-gradient(ellipse at 40% 15%,#fff9ea,#f1e4ce)}
+.vm .shore{color:#352e26;user-select:none}
+.vm .shore button{position:absolute;bottom:5%;left:50%;translate:-50%;font-size:15em;padding:.58em 1.3em;border-radius:2em;background:#342b24;color:white;white-space:nowrap}
+.vm .shore .pic{position:absolute;left:110em;top:47em;width:180em;height:153em;border:8em solid #fffdf6;border-bottom-width:32em;background:linear-gradient(152deg,transparent 60%,#20444d 60%),linear-gradient(211deg,transparent 60%,#548686 60%),radial-gradient(circle at 68% 30%,#fff5bc 9%,transparent 10%),linear-gradient(#69b2d4,#ffdb9e 70%,#40849b 70%);rotate:-6deg;box-shadow:1em 6em 13em #3d261a32}
+.vm .shore .loose{cursor:grab;touch-action:none}
+.vm .shore .loose:active{cursor:grabbing}
+/* scene: tape */
+.vm .shore .fixed{cursor:not-allowed}
+.vm .shore .strip{position:absolute;left:41em;top:-18em;width:83em;height:26em;background:repeating-linear-gradient(88deg,#fff2 0 1px,transparent 1px 3px),#73abcfe6;rotate:3deg;transform-origin:left}
+/* scene: crumple */
+.vm .shore canvas{width:300em;height:230em;position:absolute;left:50em;filter:drop-shadow(2em 6em 5em #38231930)}
+/* scene: develop */
+.vm .shore .camera{position:absolute;left:120em;top:15em;width:160em;height:75em;border-radius:13em;background:radial-gradient(circle at 15% 40%,#fe552b 5%,transparent 6%),radial-gradient(circle at 50% 43%,#1b2a34 9%,#111 10% 18%,#777 19%,#252423 21%,transparent 22%),linear-gradient(#fff,#d3c5b4);box-shadow:0 6em 8em #54392033}
+.vm .shore .camera:after{content:"";position:absolute;inset:84% 5% 6%;background:#201811;border-radius:6em}
+.vm .shore .film{width:134em;height:119em;left:133em;top:82em;rotate:0deg}
+/* scene: stow */
+.vm .shore .mini{left:42em;top:68em;width:128em;height:114em;z-index:1}
+.vm .shore .pocket{position:absolute;left:230em;top:86em;width:125em;height:91em;background:#5898bf;border-radius:8em;box-shadow:0 6em 9em #39466433}
+.vm .shore .pocket:before{content:"";position:absolute;top:-9em;width:50%;height:16em;background:inherit;border-radius:7em}
+.vm .shore .pocket:after{content:"相册";display:grid;place-items:center;position:absolute;inset:12% 0 0;border-radius:6px;background:linear-gradient(#bbdef6,#85b5db);color:#224664;font:600 15em sans-serif}
+/* scene: tidy */
+.vm .shore .stack{width:132em;height:116em;left:134em;top:72em}
+.vm .shore .stack:first-child{filter:hue-rotate(140deg)}
+.vm .shore .stack:last-of-type{filter:hue-rotate(-32deg)}
+/* scene: postmark */
+.vm .shore .seal{position:absolute;right:-22em;bottom:-25em;display:grid;place-items:center;rotate:-14deg;width:8em;height:8em;border:.45em double;border-radius:50%;font:bold 12em Georgia;color:#bf3222;background:#fff8e7cc;text-align:center;line-height:1.6}
+.vm .shore .seal[hidden]{display:none}
+/* scene: all */
 .vm .plain *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
 </style>
@@ -302,6 +337,12 @@ body.vm-dark:not(.show){background:#181a1f;color:#fafafa}
 <template id="scan"><div class="unit"><button class="scan" aria-label="扫描示例"><span class="reader"><b></b><i></i></span><span class="dock"></span><span class="result">扫描归档</span></button></div></template>
 <template id="swipe"><div class="unit"><div class="listbox"><div class="line"><button class="remove" aria-label="删除示例">删除</button><button class="slide">整理素材</button></div><div class="second">剪辑视频</div><button class="undo" hidden>已移除　↶ 撤销</button></div></div></template>
 <template id="tasks"><div class="unit"><div class="taskbox"><div class="meter"><b>1 / 3</b><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" stroke="#ffffff88"/><circle cx="30" cy="30" r="26" stroke="#262632" pathLength="3" stroke-dasharray="1 3"/></svg></div><button aria-pressed="true">整理素材</button><button aria-pressed="false">剪辑视频</button><button aria-pressed="false">发布作品</button></div></div></template>
+<template id="tape"><div class="unit shore"><div class="pic loose"><i class="strip" hidden></i></div><button>贴胶带</button></div></template>
+<template id="crumple"><div class="unit shore"><canvas width="600" height="460"></canvas><button>删除手稿</button></div></template>
+<template id="develop"><div class="unit shore"><div class="pic film"></div><i class="camera"></i><button>按下快门</button></div></template>
+<template id="stow"><div class="unit shore"><div class="pic mini loose"></div><div class="pocket"></div><button>收纳</button></div></template>
+<template id="tidy"><div class="unit shore"><i class="pic stack"></i><i class="pic stack"></i><i class="pic stack"></i><button>一键整理</button></div></template>
+<template id="postmark"><div class="unit shore"><div class="pic"><b class="seal" hidden></b></div><button>盖邮戳</button></div></template>
 <script>
 function mount(root,build,plain=false){
  const $=s=>root.querySelector(s), unit=$('.unit'), button=$('button')
@@ -619,6 +660,177 @@ tasks({$,unit,anim,later}){
  }
  buttons.forEach(b=>b.onclick=()=>flip(b))
  return ()=>{flip(buttons[1]);later(650,()=>flip(buttons[2]))}
+},
+tape({$,button,drag,anim,lock,lite}){
+ const photo=$('.pic'),strip=$('.strip')
+ let pinned=false,x=0,next=0
+ drag(photo,'x',dx=>{
+  if(pinned)return
+  next=Math.max(-92,Math.min(92,x+dx))
+  photo.style.translate=next+'em'
+ },(dx,cancel)=>{if(pinned)return;if(!cancel&&dx)x=next;photo.style.translate=x+'em'})
+ button.onclick=()=>lock(lite?0:390,()=>{
+  pinned=!pinned
+  photo.classList.toggle('fixed',pinned)
+  button.textContent=pinned?'撕胶带':'贴胶带'
+  button.setAttribute('aria-pressed',pinned)
+  strip.hidden=false
+  const frames=[{scale:'1 1',opacity:1},{scale:'.56 1',translate:'0 -35%',rotate:'-22deg',opacity:1},{scale:'.12 1',translate:'-40% -140%',rotate:'-80deg',opacity:0}]
+  strip.style.opacity=pinned?1:0
+  anim(strip,pinned?frames.reverse():frames,390)
+ })
+ return ()=>button.click()
+},
+crumple({$,button,lock,lite,cleanup}){
+// Texture a deformable mesh with the selected canvas. The same timeline runs backwards for undo.
+const clamp=x=>Math.max(0,Math.min(1,x))
+const ease=x=>clamp(x)**2*(3-2*clamp(x))
+function mesh(ctx,source,w,h){
+ const N=13,pts=[],faces=[]
+ let seed=822
+ function rnd(){seed=seed*16807%2147483647;return seed/2147483647-.5}
+ for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
+  let u=(i+(i&&i<N?rnd()*.78:0))/N,v=(j+(j&&j<N?rnd()*.78:0))/N
+  let x=u*2-1,y=v*2-1,r=Math.hypot(x,y),a=Math.atan2(y,x),size=Math.min(w,h)
+  const f=.205*size*Math.min(1,r*(1+.26*rnd()))
+  pts.push({u,v,X:u*source.width,Y:v*source.height,
+   tx:f*Math.cos(a),ty:f*Math.sin(a),z:size*(.18*Math.sqrt(Math.max(0,1-r*r))+.082*rnd()),noise:rnd(),k:rnd()})
+  if(i&&j){
+   let d=pts.length-1,b=d-N-1,c=d-1,a=b-1
+   faces.push(...(rnd()<0?[[a,b,c],[b,d,c]]:[[a,b,d],[a,d,c]]).map(ids=>ids.map(id=>pts[id])))
+  }
+ }
+ return t=>{
+  for(const p of pts){
+   const s=ease((t-.46*(1-p.v))/.54),fold=Math.sin(s*Math.PI),amp=Math.min(w,h)
+   p.x=(p.u-.5)*w*(1-s)+p.tx*s+p.noise*amp*(.038*fold+.032*s)
+   p.y=(p.v-.5)*h*(1-s)+p.ty*s+p.k*amp*(.047*fold+.032*s)
+   p.depth=p.z*s+amp*.084*p.noise*fold
+  }
+  const depth=f=>f[0].depth+f[1].depth+f[2].depth
+  faces.sort((a,b)=>depth(a)-depth(b))
+  for(let [a,b,c] of faces){
+   let x=b.x-a.x,y=b.y-a.y,l=c.x-a.x,m=c.y-a.y
+   let u=b.X-a.X,v=b.Y-a.Y,q=c.X-a.X,r=c.Y-a.Y,det=u*r-v*q
+   let A=(x*r-l*v)/det,B=(y*r-m*v)/det,C=(l*u-x*q)/det,D=(m*u-y*q)/det
+   let z=b.depth-a.depth,k=c.depth-a.depth
+   let nx=y*k-z*m,ny=z*l-x*k,nz=x*m-y*l
+   let light=(-.46*nx-.55*ny+.7*nz)/(Math.hypot(nx,ny,nz)||1)-.7
+   ctx.save()
+   ctx.beginPath()
+   let cx=(a.x+b.x+c.x)/3,cy=(a.y+b.y+c.y)/3
+   for(let p of [a,b,c]){
+    let s=1.2/(Math.hypot(p.x-cx,p.y-cy)||1)
+    ctx.lineTo(p.x+(p.x-cx)*s,p.y+(p.y-cy)*s)
+   }
+   ctx.closePath();ctx.clip()
+   ctx.save();ctx.transform(A,B,C,D,a.x-A*a.X-C*a.Y,a.y-B*a.X-D*a.Y)
+   ctx.drawImage(source,0,0);ctx.restore()
+   const shade=ctx.createLinearGradient(a.x,a.y,c.x,c.y)
+   const ink=light>0?'#ffffff':'#382717'
+   shade.addColorStop(0,ink+'88');shade.addColorStop(1,ink)
+   ctx.fillStyle=shade
+   ctx.globalAlpha=Math.min(.44,Math.abs(light)*.48)
+   ctx.fillRect(-w,-h,2*w,2*h);ctx.restore()
+  }
+ }
+}
+
+ const canvas=$('canvas'),ctx=canvas.getContext('2d')
+ const page=document.createElement('canvas');page.width=360;page.height=352
+ const pen=page.getContext('2d')
+ pen.fillStyle='#fffdf6';pen.fillRect(0,0,360,352)
+ pen.fillStyle='#30291e';pen.font='46px KaiTi,serif';pen.fillText('海 边 手 记',36,91)
+ pen.fillStyle='#d25336';pen.fillRect(287,46,39,45)
+ for(let i=0;i<6;i++){pen.fillStyle='#a7b6bb';pen.fillRect(39,130+i*32,i===5?110:276,3)}
+ const draw=mesh(ctx,page,360,352)
+ let gone=false,frame
+ function paint(t){
+  ctx.clearRect(0,0,600,460);ctx.save();ctx.translate(300,225+65*t);ctx.rotate(t*1.3-.08)
+  if(!t)ctx.drawImage(page,-180,-176);else draw(t)
+  ctx.restore()
+ }
+ paint(0)
+ button.onclick=()=>lock(lite?0:880,()=>{
+  gone=!gone;button.textContent=gone?'撤销删除':'删除手稿'
+  const start=performance.now()
+  cancelAnimationFrame(frame)
+  function step(now){
+   const t=lite?1:clamp((now-start)/840)
+   paint(gone?t:1-t)
+   if(t<1)frame=requestAnimationFrame(step)
+  }
+  step(start)
+ })
+ cleanup.push(()=>cancelAnimationFrame(frame))
+ return ()=>button.click()
+},
+develop({$,button,anim,lock,lite}){
+ const pic=$('.film')
+ button.onclick=()=>lock(lite?0:1500,()=>{
+  button.textContent='再拍一张'
+  anim(pic,[{clipPath:'inset(100% 0 0)',translate:'0 -100%'},{clipPath:'inset(0)',translate:'0 0'}],820)
+  anim(pic,[{filter:'brightness(2) contrast(0) grayscale(1)'},{filter:'brightness(1.45) contrast(.42) grayscale(.82)'},{filter:'none'}],1490)
+ })
+ return ()=>button.click()
+},
+stow({$,button,anim,lock,lite,unit}){
+ const photo=$('.mini'),pocket=$('.pocket')
+ let inside=false,start=null
+ function move(to){
+  lock(lite?0:520,()=>{
+   inside=to;button.textContent=inside?'取回':'收纳'
+   const from={translate:photo.style.translate||'0px',scale:inside?1:.25,opacity:inside?1:0}
+   photo.style.translate=inside?'186em 8em':'0px'
+   photo.style.opacity=inside?0:1;photo.style.pointerEvents=inside?'none':''
+   anim(photo,[from,{translate:'156em -48em',scale:.72,opacity:1},{translate:photo.style.translate,scale:inside ? .25 : 1,opacity:inside?0:1}],520)
+   anim(pocket,[{scale:1},{scale:1.1},{scale:1}],350,180)
+  })
+ }
+ photo.onpointerdown=e=>{
+  if(start||e.button||button.hasAttribute('aria-busy'))return
+  start=e;photo.setPointerCapture(e.pointerId)
+ }
+ photo.onpointermove=e=>{
+  if(e.pointerId!==start?.pointerId)return
+  const k=400/unit.offsetWidth
+  photo.style.translate=(e.clientX-start.clientX)*k+'em '+(e.clientY-start.clientY)*k+'em'
+ }
+ photo.onpointerup=photo.onpointercancel=photo.onlostpointercapture=e=>{
+  if(e.pointerId!==start?.pointerId)return
+  start=null
+  const r=pocket.getBoundingClientRect()
+  if(e.type==='pointerup'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)move(true)
+  else photo.style.translate='0px'
+ }
+ button.onclick=()=>{if(!start)move(!inside)}
+ return ()=>button.click()
+},
+tidy({unit,anim,button,lite,lock}){
+ const cards=Array.from(unit.querySelectorAll('.stack'))
+ let sorted=false
+ function layout(animate){
+  cards.forEach((el,i)=>{
+   const from={translate:el.style.translate,rotate:el.style.rotate}
+   el.style.translate=sorted?'0px':['-104em -24em','0em 32em','102em -15em'][i]
+   el.style.rotate=((i-1)*(sorted?6:15))+'deg'
+   if(animate)anim(el,[from,{translate:el.style.translate,rotate:el.style.rotate}],550,i*95)
+  })
+ }
+ layout(false)
+ button.onclick=()=>lock(lite?0:750,()=>{sorted=!sorted;layout(true);button.textContent=sorted?'撤销整理':'一键整理'})
+ return ()=>button.click()
+},
+postmark({$,button,anim,lock,lite}){
+ const seal=$('.seal')
+ button.onclick=()=>lock(lite?0:440,()=>{
+  seal.hidden=!seal.hidden;button.textContent=seal.hidden?'盖邮戳':'去邮戳'
+  if(seal.hidden)return
+  seal.textContent='海 岸 '+new Date().toLocaleDateString('sv-SE').replaceAll('-','.')+' 留 念'
+  anim(seal,[{scale:2.5,opacity:0},{scale:.93,opacity:1},{scale:1}],270)
+  anim($('.pic'),[{scale:1},{scale:.95},{scale:1.01},{scale:1}],220,210)
+ })
+ return ()=>button.click()
 }
 }
 const $=s=>document.querySelector(s)
@@ -690,7 +902,13 @@ items.push(...[
   "hint": "勾选任务，同步更新进度和数字",
   "group": "按钮",
   "icon": "M3 4h18v16H3zM7 12l4 4 7-8"
- }
+ },
+{"id":"tape","title":"胶带锁定","hint":"点击贴上或撕下胶带，试着左右拖动照片","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"},
+{"id":"crumple","title":"揉纸撤销","hint":"删除手稿，再撤销让纸团重新展开","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"},
+{"id":"develop","title":"吐片显影","hint":"按下快门，看相纸慢慢显影","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"},
+{"id":"stow","title":"拖入相册","hint":"把照片拖进相册，或点击收纳","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"},
+{"id":"tidy","title":"一键整理","hint":"将散落的照片收成一叠，再点撤销","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"},
+{"id":"postmark","title":"盖邮戳","hint":"盖上今天的日期，再按一次取消","group":"手账","icon":"M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4"}
 ])
 const icons={copy:'M9 9h12v12H9zM5 15H3V3h12v2',expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',refresh:'M3 4v6h6M3 10a9 9 0 1 1 2 8',code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16'}
 const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(icons[n]||n)+'"/></svg>'
@@ -699,7 +917,8 @@ let mode='home',current=0,filter='全部',plain=false,sceneList=[],loop,paused=f
 const main=$('main'),dialog=$('dialog')
 const scene=(n)=>'<div class="vm '+(mode==='show'?'night':'')+'" data-n="'+n+'">'+$('#'+items[n].id).innerHTML.replaceAll('UID','v'+uid++)+'</div>'
 function gallery(){
- return '<div class="bar"><div class="assist"><h1>交互精选</h1>'+btn('suggest',icon('copy')+'让 AI 优化我的项目','suggest','复制项目分析指令')+'</div><div class="filters">'+['全部','消息','按钮','文件','手势'].map(x=>btn('filter:'+x,x,filter===x?'on':'')).join('')+'</div></div><div class="grid">'+items.map((it,n)=>filter==='全部'||filter===it.group?
+ const feature='<div class="feature"><a href="coast/index.html">海岸手账　<span>打开完整工作台 ↗</span></a>'+btn('filter:手账','拆看 6 个交互 →')+'</div>'
+ return feature+'<div class="bar"><div class="assist"><h1>交互精选</h1>'+btn('suggest',icon('copy')+'让 AI 优化我的项目','suggest','复制项目分析指令')+'</div><div class="filters">'+['全部','手账','消息','按钮','文件','手势'].map(x=>btn('filter:'+x,x,filter===x?'on':'')).join('')+'</div></div><div class="grid">'+items.map((it,n)=>({it,n})).sort((a,b)=>(b.it.group==='手账')-(a.it.group==='手账')).map(({it,n})=>filter==='全部'||filter===it.group?
  '<article><div class="tile">'+scene(n)+btn('open:'+n,icon('expand'),'tool expand','放大体验'+it.title)+'</div><div class="row">'+btn('open:'+n,it.title+icon('next'),'name')+btn('ai:'+n,icon('copy')+'复制给 AI','tool')+'</div><p class="hint">'+it.hint+'</p></article>':'').join('')+'</div>'
 }
 function lab(){

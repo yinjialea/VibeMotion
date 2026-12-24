@@ -1,0 +1,29 @@
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm:has(.shore){background:radial-gradient(ellipse at 40% 15%,#fff9ea,#f1e4ce)}
+.vm .shore{color:#352e26;user-select:none}
+.vm .shore button{position:absolute;bottom:5%;left:50%;translate:-50%;font-size:15em;padding:.58em 1.3em;border-radius:2em;background:#342b24;color:white;white-space:nowrap}
+.vm .shore .pic{position:absolute;left:110em;top:47em;width:180em;height:153em;border:8em solid #fffdf6;border-bottom-width:32em;background:linear-gradient(152deg,transparent 60%,#20444d 60%),linear-gradient(211deg,transparent 60%,#548686 60%),radial-gradient(circle at 68% 30%,#fff5bc 9%,transparent 10%),linear-gradient(#69b2d4,#ffdb9e 70%,#40849b 70%);rotate:-6deg;box-shadow:1em 6em 13em #3d261a32}
+.vm .shore .loose{cursor:grab;touch-action:none}
+.vm .shore .loose:active{cursor:grabbing}
+.vm .shore .seal{position:absolute;right:-22em;bottom:-25em;display:grid;place-items:center;rotate:-14deg;width:8em;height:8em;border:.45em double;border-radius:50%;font:bold 12em Georgia;color:#bf3222;background:#fff8e7cc;text-align:center;line-height:1.6}
+.vm .shore .seal[hidden]{display:none}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}

@@ -1,6 +1,21 @@
 # VibeMotion · 小尹的交互实验室
 
-把仓库地址发给 AI 编程助手，让它按你已有的界面挑选交互，或指定一个效果。12 个原生 HTML / CSS / JavaScript 示例，不用安装组件库。
+把仓库地址发给 AI 编程助手，让它按你已有的界面挑选交互，或指定一个效果。18 个原生 HTML / CSS / JavaScript 示例，不用安装组件库。
+
+**本期：[打开海岸手账，试玩完整工作台](https://yinjialea.github.io/VibeMotion/coast/)**
+
+点灯塔照片 → 贴胶带 → 试着拖动 → 撕胶带再拖。删除手稿后点撤销，或用「＋ 照片」体验吐片显影（每轮一张，重置可重试）。图片在本地处理，刷新清空。建议用电脑体验拖拽。
+
+只要单个效果？首页选「手账」→ 点「复制给 AI」。以下是轻量独立示例，[完整工作台](coast/) 包含多对象联动、相册、音效和本地照片导入。
+
+|交互|适配建议|源码|
+|---|---|---|
+|[胶带锁定](https://yinjialea.github.io/VibeMotion/interactions/tape/demo.html)|锁定后阻止拖动，解锁保留原位置。|[tape](interactions/tape/)|
+|[揉纸撤销](https://yinjialea.github.io/VibeMotion/interactions/crumple/demo.html)|保留原内容和顺序，删除成功再揉纸，恢复成功再展开。|[crumple](interactions/crumple/)|
+|[吐片显影](https://yinjialea.github.io/VibeMotion/interactions/develop/demo.html)|将相纸背景替换为本地预览或已加载的图片，及时释放临时地址。|[develop](interactions/develop/)|
+|[拖入相册](https://yinjialea.github.io/VibeMotion/interactions/stow/demo.html)|命中目标再移动，取消拖动则复位，保留键盘入口。|[stow](interactions/stow/)|
+|[一键整理](https://yinjialea.github.io/VibeMotion/interactions/tidy/demo.html)|按业务规则归类，保存原排序以便撤销。|[tidy](interactions/tidy/)|
+|[盖邮戳](https://yinjialea.github.io/VibeMotion/interactions/postmark/demo.html)|用真实完成时间，明确是否允许撤销。|[postmark](interactions/postmark/)|
 
 **[在线体验](https://yinjialea.github.io/VibeMotion/) · [交互索引](catalog.json) · [Agent 接入指南](AGENTS.md) · [MIT 许可证](LICENSE)**
 

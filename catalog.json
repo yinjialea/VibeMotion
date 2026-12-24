@@ -155,5 +155,83 @@
     "avoidWhen": "总数未知",
     "adapt": "用实际任务计算数量和圆环，处理空列表、取消勾选和回滚。",
     "source": "interactions/tasks/demo.html"
+  },
+  {
+    "id": "tape",
+    "name": "胶带锁定",
+    "keywords": [
+      "照片",
+      "拖动",
+      "锁定"
+    ],
+    "requires": "支持拖拽的卡片",
+    "avoidWhen": "只有只读展示时",
+    "adapt": "锁定后阻止拖动，解锁保留原位置。",
+    "source": "interactions/tape/demo.html"
+  },
+  {
+    "id": "crumple",
+    "name": "揉纸撤销",
+    "keywords": [
+      "纸团",
+      "删除",
+      "撤销"
+    ],
+    "requires": "可恢复的文档",
+    "avoidWhen": "永久删除或不支持撤销时",
+    "adapt": "保留原内容和顺序，删除成功再揉纸，恢复成功再展开。",
+    "source": "interactions/crumple/demo.html"
+  },
+  {
+    "id": "develop",
+    "name": "吐片显影",
+    "keywords": [
+      "相机",
+      "上传",
+      "拍立得"
+    ],
+    "requires": "已获得图片的预览区",
+    "avoidWhen": "文件尚未读取成功时",
+    "adapt": "将相纸背景替换为本地预览或已加载的图片，及时释放临时地址。",
+    "source": "interactions/develop/demo.html"
+  },
+  {
+    "id": "stow",
+    "name": "拖入相册",
+    "keywords": [
+      "相册",
+      "拖入",
+      "收纳"
+    ],
+    "requires": "可移动的照片与明确的相册目标",
+    "avoidWhen": "没有可见目标时",
+    "adapt": "命中目标再移动，取消拖动则复位，保留键盘入口。",
+    "source": "interactions/stow/demo.html"
+  },
+  {
+    "id": "tidy",
+    "name": "一键整理",
+    "keywords": [
+      "整理",
+      "归类",
+      "照片"
+    ],
+    "requires": "一组可重排的卡片",
+    "avoidWhen": "顺序不可变更时",
+    "adapt": "按业务规则归类，保存原排序以便撤销。",
+    "source": "interactions/tidy/demo.html"
+  },
+  {
+    "id": "postmark",
+    "name": "盖邮戳",
+    "keywords": [
+      "盖章",
+      "邮戳",
+      "打卡"
+    ],
+    "requires": "可确认的纪念卡或日志",
+    "avoidWhen": "需要正式签章时",
+    "adapt": "用真实完成时间，明确是否允许撤销。",
+    "source": "interactions/postmark/demo.html"
   }
 ]

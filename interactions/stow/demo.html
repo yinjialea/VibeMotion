@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拖入相册</title><style>
+.vm{container-type:size;position:absolute;inset:0;display:grid;place-items:center;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:#28292c}
+.vm *{box-sizing:border-box}
+.vm button,.vm input{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;display:grid;place-items:center}
+.vm button:active{transform:scale(.96)}
+.vm .unit{font-size:min(.25cqw,.31cqh,2px);width:400em;height:300em;position:relative}
+.vm svg{display:block}
+.vm .plain .flight,.vm .plain .base,.vm .plain .lid,.vm .plain .sheet{display:none}
+.vm .plain .message{top:121em}
+.vm .plain .caption{position:static;padding:.9em 2em;border:1px solid #ccc;background:white;color:#222;border-radius:8px}
+.vm .plain .save{border-radius:8px;box-shadow:none}
+.vm.night .caption{color:#ccc}
+.vm.night .plain .caption{color:#222}
+.vm.night .save{box-shadow:0 0 0 1px #fff5,0 14em 20em -7em #0006}
+
+.vm .unit button{touch-action:manipulation}
+.vm .unit input{transform-origin:right}
+.vm .unit .hole,.vm .unit .album,.vm .unit .star,.vm .unit .shred,.vm .unit .scan,.vm .unit .lamp{width:100%;height:100%;position:absolute;inset:0}
+.vm [hidden]{display:none!important}
+.vm{overflow:hidden}
+.vm:has(.shore){background:radial-gradient(ellipse at 40% 15%,#fff9ea,#f1e4ce)}
+.vm .shore{color:#352e26;user-select:none}
+.vm .shore button{position:absolute;bottom:5%;left:50%;translate:-50%;font-size:15em;padding:.58em 1.3em;border-radius:2em;background:#342b24;color:white;white-space:nowrap}
+.vm .shore .pic{position:absolute;left:110em;top:47em;width:180em;height:153em;border:8em solid #fffdf6;border-bottom-width:32em;background:linear-gradient(152deg,transparent 60%,#20444d 60%),linear-gradient(211deg,transparent 60%,#548686 60%),radial-gradient(circle at 68% 30%,#fff5bc 9%,transparent 10%),linear-gradient(#69b2d4,#ffdb9e 70%,#40849b 70%);rotate:-6deg;box-shadow:1em 6em 13em #3d261a32}
+.vm .shore .loose{cursor:grab;touch-action:none}
+.vm .shore .loose:active{cursor:grabbing}
+.vm .shore .mini{left:42em;top:68em;width:128em;height:114em;z-index:1}
+.vm .shore .pocket{position:absolute;left:230em;top:86em;width:125em;height:91em;background:#5898bf;border-radius:8em;box-shadow:0 6em 9em #39466433}
+.vm .shore .pocket:before{content:"";position:absolute;top:-9em;width:50%;height:16em;background:inherit;border-radius:7em}
+.vm .shore .pocket:after{content:"相册";display:grid;place-items:center;position:absolute;inset:12% 0 0;border-radius:6px;background:linear-gradient(#bbdef6,#85b5db);color:#224664;font:600 15em sans-serif}
+.vm .plain *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vm *{transition:none!important}}
+</style><div class="vm"><div class="unit shore"><div class="pic mini loose"></div><div class="pocket"></div><button>收纳</button></div></div><script>
+function mount(root,build,plain=false){
+ const $=s=>root.querySelector(s), unit=$('.unit'), button=$('button')
+ const lite=plain||matchMedia('(prefers-reduced-motion: reduce)').matches
+ unit.classList.toggle('plain',plain)
+ const timers=new Set(),animations=new Set(),cleanup=[]
+ function later(ms,fn){
+   const t=setTimeout(()=>{timers.delete(t);fn()},ms)
+   timers.add(t);return t
+ }
+ function anim(el,frames,duration,delay=0,easing='cubic-bezier(.2,.75,.25,1)'){
+   if(lite)return
+   const a=el.animate(frames,{duration,delay,easing,fill:'both'})
+   animations.add(a)
+   a.onfinish=()=>{a.cancel();animations.delete(a)}
+ }
+ function lock(ms,fn){
+   if(button.hasAttribute('aria-busy'))return
+   button.setAttribute('aria-busy','true')
+   later(ms,()=>button.removeAttribute('aria-busy'))
+   fn()
+ }
+ function drag(el,axis,move,end){
+   let start=null,delta
+   el.style.touchAction=axis==='y'?'pan-x':'pan-y'
+   el.onpointerdown=e=>{
+     if(e.button!==0||start||button.hasAttribute('aria-busy'))return
+     start=e;delta=0;el.setPointerCapture(e.pointerId)
+   }
+   el.onpointermove=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     delta=(axis==='y'?e.clientY-start.clientY:e.clientX-start.clientX)*400/unit.offsetWidth
+     move(delta)
+   }
+   el.onlostpointercapture=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null;end(0,true)
+   }
+   el.onpointerup=el.onpointercancel=e=>{
+     if(!start||start.pointerId!==e.pointerId)return
+     start=null
+     if(Math.abs(delta)>5){el.onclickCapture=true;later(300,()=>el.onclickCapture=false)}
+     end(delta,e.type==='pointercancel')
+   }
+   el.addEventListener('click',e=>{if(el.onclickCapture&&e.detail){e.stopImmediatePropagation();e.preventDefault();el.onclickCapture=false}},true)
+ }
+ const play=build({root,$,unit,button,lite,plain,anim,lock,later,drag,cleanup})
+ return {play,dispose(){timers.forEach(clearTimeout);animations.forEach(a=>a.cancel());cleanup.forEach(fn=>fn())}}
+}
+
+function stow({$,button,anim,lock,lite,unit}){
+ const photo=$('.mini'),pocket=$('.pocket')
+ let inside=false,start=null
+ function move(to){
+  lock(lite?0:520,()=>{
+   inside=to;button.textContent=inside?'取回':'收纳'
+   const from={translate:photo.style.translate||'0px',scale:inside?1:.25,opacity:inside?1:0}
+   photo.style.translate=inside?'186em 8em':'0px'
+   photo.style.opacity=inside?0:1;photo.style.pointerEvents=inside?'none':''
+   anim(photo,[from,{translate:'156em -48em',scale:.72,opacity:1},{translate:photo.style.translate,scale:inside ? .25 : 1,opacity:inside?0:1}],520)
+   anim(pocket,[{scale:1},{scale:1.1},{scale:1}],350,180)
+  })
+ }
+ photo.onpointerdown=e=>{
+  if(start||e.button||button.hasAttribute('aria-busy'))return
+  start=e;photo.setPointerCapture(e.pointerId)
+ }
+ photo.onpointermove=e=>{
+  if(e.pointerId!==start?.pointerId)return
+  const k=400/unit.offsetWidth
+  photo.style.translate=(e.clientX-start.clientX)*k+'em '+(e.clientY-start.clientY)*k+'em'
+ }
+ photo.onpointerup=photo.onpointercancel=photo.onlostpointercapture=e=>{
+  if(e.pointerId!==start?.pointerId)return
+  start=null
+  const r=pocket.getBoundingClientRect()
+  if(e.type==='pointerup'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)move(true)
+  else photo.style.translate='0px'
+ }
+ button.onclick=()=>{if(!start)move(!inside)}
+ return ()=>button.click()
+}
+
+mount(document.querySelector(".vm"),stow)
+</script></html>
